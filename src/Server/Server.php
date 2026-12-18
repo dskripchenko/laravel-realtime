@@ -114,7 +114,7 @@ final class Server
             $this->listen();
         }
         $this->running = true;
-        while ($this->running) {
+        while ($this->isRunning()) {
             $this->tick();
         }
         $this->shutdown();
@@ -123,6 +123,11 @@ final class Server
     public function stop(): void
     {
         $this->running = false;
+    }
+
+    public function isRunning(): bool
+    {
+        return $this->running;
     }
 
     public function connectionCount(): int
