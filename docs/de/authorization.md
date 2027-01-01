@@ -35,6 +35,8 @@ Route::middleware(['api', 'auth:sanctum'])->post('/api/realtime/ticket', functio
 });
 ```
 
+Diese Route gehört nicht zur API eines Laravel-Admin-Panels, und das Paket hängt nicht vom Panel ab. Sie ist die eigene Route des Pakets für jede Laravel-Anwendung: Der Browser ruft sie in seiner Sitzung auf (Middleware `web` und `auth`), und die Antwort ist das Ticket für eine WebSocket-Verbindung, keine Daten eines Admin-Screens. Die Referenz eines Panels unter `/api/doc` führt sie nicht auf.
+
 ### Claims und Ablauf
 
 Ein Ticket, das für ein API-Token statt für eine Browser-Session ausgestellt wird, muss

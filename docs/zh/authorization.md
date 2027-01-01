@@ -30,6 +30,8 @@ Route::middleware(['api', 'auth:sanctum'])->post('/api/realtime/ticket', functio
 });
 ```
 
+该路由不属于 Laravel Admin 面板的 API，包本身也不依赖面板。它是包自带的路由，适用于任何 Laravel 应用：浏览器在自己的会话中调用它（中间件 `web` 和 `auth`），响应是一个 WebSocket 连接的票据，而不是管理界面某个屏幕的数据。面板在 `/api/doc` 的参考文档不会列出它。
+
 ### Claims 与过期时间
 
 为 API 令牌（而不是浏览器会话）签发的票据，通常需要携带比用户更多的信息：令牌允许做什么，
