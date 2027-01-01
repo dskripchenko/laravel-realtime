@@ -35,6 +35,8 @@ Route::middleware(['api', 'auth:sanctum'])->post('/api/realtime/ticket', functio
 });
 ```
 
+This route is not part of the API of a Laravel Admin panel, and the package does not depend on the panel. It is the package's own route for any Laravel application: the browser calls it in its session (the `web` and `auth` middleware), and the answer is the ticket for one WebSocket connection, not the data of an admin screen. The reference of a panel at `/api/doc` does not list it.
+
 ### Claims and expiry
 
 A ticket issued for an API token rather than a browser session usually has to carry more

@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Documentation
+
+- The ticket route is documented as not part of the API of a Laravel Admin panel, and why. In English, Russian, German and Chinese.
+
 ## [0.3.0] - 2026-11-09
 
 ### Added
